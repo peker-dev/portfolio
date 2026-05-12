@@ -1,884 +1,294 @@
-<!DOCTYPE html>
-<!-- projects.html - Park Jekwan Portfolio: Projects showcase page -->
-<html class="dark" lang="ko">
+<!doctype html>
+<html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>프로젝트 | 박제관 포트폴리오</title>
-  <meta name="description" content="박제관 포트폴리오 - 산업 자동화, 디지털 트윈, 가상훈련시스템 분야 주요 프로젝트 소개" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-
-  <!-- Google Fonts: Manrope + Inter + Material Symbols -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            'surface':                   '#081425',
-            'surface-container':         '#152031',
-            'surface-container-low':     '#111c2d',
-            'surface-container-high':    '#1f2a3c',
-            'surface-container-lowest':  '#040e1f',
-            'surface-container-highest': '#2a3548',
-            'surface-variant':           '#2a3548',
-            'surface-bright':            '#2f3a4c',
-            'primary':                   '#4cd7f6',
-            'primary-container':         '#06b6d4',
-            'on-primary':                '#003640',
-            'secondary':                 '#b9c7e0',
-            'secondary-container':       '#3c4a5e',
-            'tertiary':                  '#ffb873',
-            'on-surface':                '#d8e3fb',
-            'on-surface-variant':        '#bcc9cd',
-            'outline-variant':           '#3d494c',
-          },
-          borderRadius: {
-            DEFAULT: '0.125rem',
-            'sm':    '0.125rem',
-            'lg':    '0.25rem',
-            'xl':    '0.5rem',
-            '2xl':   '0.75rem',
-            'full':  '0.75rem',
-          },
-          fontFamily: {
-            headline: ['Manrope', 'sans-serif'],
-            body:     ['Inter', 'sans-serif'],
-            label:    ['Inter', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
-
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      background-color: #081425;
-      color: #d8e3fb;
-      font-family: 'Inter', sans-serif;
-      margin: 0;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Material Symbols utility */
-    .material-symbols-outlined {
-      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
-      vertical-align: middle;
-      line-height: 1;
-    }
-
-    /* Cyan gradient text */
-    .text-cyan-gradient {
-      background: linear-gradient(90deg, #4cd7f6 0%, #06b6d4 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    /* Nav link hover underline */
-    .nav-link {
-      position: relative;
-      transition: color 0.2s;
-    }
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      left: 0; bottom: -2px;
-      width: 0; height: 1px;
-      background: #4cd7f6;
-      transition: width 0.25s;
-    }
-    .nav-link:hover::after { width: 100%; }
-    .nav-link.active {
-      color: #4cd7f6;
-    }
-    .nav-link.active::after {
-      width: 100%;
-    }
-
-    /* Project card hover */
-    .project-card {
-      background-color: #111c2d;
-      transition: background-color 0.25s, transform 0.25s, box-shadow 0.25s;
-      position: relative;
-      overflow: hidden;
-      height: max-content;
-    }
-    .project-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, #4cd7f6, transparent);
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-    .project-card:hover {
-      background-color: #1f2a3c;
-      transform: translateY(-3px);
-      box-shadow: 0 8px 32px rgba(76, 215, 246, 0.08);
-    }
-    .project-card:hover::before {
-      opacity: 1;
-    }
-
-    /* Screenshot card types */
-    .project-media {
-      width: 100%;
-      overflow: hidden;
-      border-radius: 0.75rem;
-      margin-bottom: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background:
-        radial-gradient(circle at top right, rgba(76, 215, 246, 0.12), transparent 38%),
-        linear-gradient(180deg, #182335 0%, #0b1322 100%);
-      box-shadow: inset 0 0 0 1px rgba(61, 73, 76, 0.28);
-    }
-
-    .project-media--standard {
-      aspect-ratio: 16 / 9;
-      min-height: 12rem;
-    }
-
-    .project-media--ultrawide {
-      aspect-ratio: 21 / 9;
-      min-height: 12rem;
-      padding: 0.75rem;
-    }
-
-    .project-media--portrait {
-      min-height: 19rem;
-      padding: 0.9rem;
-    }
-
-    .project-media-frame {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      border-radius: 0.65rem;
-      background-color: #040e1f;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .project-media--portrait .project-media-frame {
-      width: min(13rem, 58%);
-      max-width: 100%;
-      box-shadow: 0 16px 40px rgba(4, 14, 31, 0.55);
-    }
-
-    .project-image {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-
-    .project-image--cover {
-      object-fit: cover;
-      object-position: top center;
-    }
-
-    .project-image--contain {
-      object-fit: contain;
-      object-position: center;
-    }
-
-    .project-media--portrait .project-image--contain {
-      width: auto;
-      max-width: 100%;
-      height: 100%;
-    }
-
-    @media (max-width: 640px) {
-      .project-media--portrait {
-        min-height: 15rem;
-      }
-
-      .project-media--portrait .project-media-frame {
-        width: min(12rem, 70%);
-      }
-    }
-
-    /* Masonry layout for mixed-height cards */
-    #projects-grid {
-      align-items: start;
-    }
-
-    @media (min-width: 768px) {
-      #projects-grid {
-        grid-auto-rows: 8px;
-      }
-    }
-
-    /* Scrollbar */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #081425; }
-    ::-webkit-scrollbar-thumb { background: #3d494c; border-radius: 3px; }
-    ::-webkit-scrollbar-thumb:hover { background: #4cd7f6; }
-
-    /* Hero background subtle glow */
-    .hero-glow {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(80px);
-      pointer-events: none;
-    }
-
-    /* Mobile nav toggle */
-    #mobile-menu { display: none; }
-    #mobile-menu.open { display: block; }
-
-    /* Filter button active state */
-    .filter-btn {
-      transition: background-color 0.2s, color 0.2s;
-    }
-    .filter-btn.active {
-      background-color: #4cd7f6;
-      color: #003640;
-    }
-  </style>
+  <meta name="description" content="Unity 기반 산업용 디지털 트윈, 가상훈련시스템, WebGL 저작도구 프로젝트 포트폴리오." />
+  <link rel="stylesheet" href="styles.css" />
 </head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="주요 메뉴">
+      <a class="brand" href="index.html">박제관</a>
+      <div class="nav-links">
+        <a href="index.html">홈</a>
+        <a href="work-method.html">일하는 방식</a>
+        <a class="active" href="projects.html">프로젝트</a>
+        <a href="career.html">경력</a>
+      </div>
+    </nav>
+  </header>
 
-<body class="min-h-screen bg-surface text-on-surface font-body">
-
-  <!-- ==================== NAVIGATION ==================== -->
-  <nav class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/90 backdrop-blur-md border-b border-outline-variant/30">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
-
-        <!-- Logo -->
-        <a href="index.html" class="font-headline font-bold text-xl tracking-tight">
-          <span class="text-cyan-gradient">JK</span><span class="text-on-surface">.Park</span>
-        </a>
-
-        <!-- Desktop Nav -->
-        <div class="hidden md:flex items-center gap-8">
-          <a href="index.html"        class="nav-link text-sm font-label font-medium text-on-surface-variant hover:text-on-surface">홈</a>
-          <a href="experience.html"   class="nav-link text-sm font-label font-medium text-on-surface-variant hover:text-on-surface">경력</a>
-          <a href="projects.html"     class="nav-link active text-sm font-label font-medium">프로젝트</a>
-          <a href="leadership.html"   class="nav-link text-sm font-label font-medium text-on-surface-variant hover:text-on-surface">리더십</a>
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">프로젝트</p>
+          <h1 class="display">산업용 프로젝트 리포트</h1>
+          <p class="lead">산업 Unity 프로젝트에서 맡은 역할, 해결해야 했던 문제, 정리한 흐름과 결과를 공개 가능한 범위로 정리했습니다.</p>
         </div>
 
-        <!-- Contact Button + Mobile Toggle -->
-        <div class="flex items-center gap-3">
-          <a href="mailto:yasita@naver.com"
-             class="hidden md:inline-flex items-center gap-1.5 px-4 py-2 bg-primary text-on-primary text-sm font-label font-semibold rounded-full hover:bg-primary/90 transition-colors">
-            <span class="material-symbols-outlined text-base">mail</span>
-            연락하기
-          </a>
-          <!-- Mobile hamburger -->
-          <button id="nav-toggle" class="md:hidden p-2 text-on-surface-variant hover:text-on-surface" aria-label="메뉴 열기">
-            <span class="material-symbols-outlined">menu</span>
-          </button>
+        <div class="grid">
+          <article class="card project-card">
+            <div class="project-layout">
+              <button class="project-media" type="button" data-modal-src="screenshots/eguide.png" data-modal-title="전자 대기업 디지털 매뉴얼 저작도구">
+                <img src="screenshots/eguide.png" alt="디지털 매뉴얼 저작도구 재구성 예시 화면" />
+                <span class="project-media-hint">이미지 클릭 시 전체 보기</span>
+              </button>
+              <div class="project-content">
+                <div class="project-info-layout">
+                  <aside class="project-rail">
+                    <div class="project-rail-item"><span>역할</span><strong>개발팀 리더</strong></div>
+                    <div class="project-rail-item"><span>핵심</span><strong>WebGL 저작도구 · 작업 분배</strong></div>
+                    <div class="project-rail-item"><span>기술</span><strong>Unity · WebGL · Timeline</strong></div>
+                  </aside>
+                  <div class="project-main">
+                    <div class="project-title-row">
+                      <h2>디지털 매뉴얼 저작도구</h2>
+                      <span class="project-status-pill">v1.0.4 납품 완료</span>
+                    </div>
+                    <p class="project-brief">잦은 요구사항 변경으로 커진 개발 범위를 다시 작업 단위로 나누고, 팀원이 이어서 구현할 수 있는 저작도구 구조를 정리했습니다.</p>
+                    <div class="project-scan-points">
+                      <div class="project-scan-point"><strong>맡은 일</strong><span>노드 기반 플로우차트 에디터와 3D 편집 흐름 정리</span></div>
+                      <div class="project-scan-point"><strong>팀 운영</strong><span>변경 범위를 태스크 단위로 재분배</span></div>
+                      <div class="project-scan-point"><strong>결과</strong><span>납품 완료 후 유지 가능한 구조 확보</span></div>
+                    </div>
+                    <div class="chip-row">
+                      <span class="chip">Unity</span><span class="chip">WebGL</span><span class="chip">Timeline</span><span class="chip">Custom Editor</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project-card">
+            <div class="project-layout reverse">
+              <div class="project-content">
+                <div class="project-info-layout">
+                  <aside class="project-rail">
+                    <div class="project-rail-item"><span>역할</span><strong>개발팀 리더</strong></div>
+                    <div class="project-rail-item"><span>핵심</span><strong>코드 통합 · 작업 분배</strong></div>
+                    <div class="project-rail-item"><span>기술</span><strong>Unity · HDRP · TCP/IP</strong></div>
+                  </aside>
+                  <div class="project-main">
+                    <div class="project-title-row">
+                      <h2>원통형 코터 가상훈련시스템</h2>
+                      <span class="project-status-pill">납품 완료 · 현장 사용</span>
+                    </div>
+                    <p class="project-brief">기존 라인과 신규 라인의 코드베이스를 통합하고, 공정 에뮬레이션을 클라이언트 중심 구조로 안정화했습니다.</p>
+                    <div class="project-scan-points">
+                      <div class="project-scan-point"><strong>맡은 일</strong><span>5단계 통합 마이그레이션 주도</span></div>
+                      <div class="project-scan-point"><strong>팀 운영</strong><span>작업 분배와 초급 개발자 지원 병행</span></div>
+                      <div class="project-scan-point"><strong>결과</strong><span>납품 완료 후 실제 현장 사용</span></div>
+                    </div>
+                    <div class="chip-row">
+                      <span class="chip">Unity</span><span class="chip">HDRP</span><span class="chip">TCP/IP</span><span class="chip">공정 시뮬레이션</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <button class="project-media" type="button" data-modal-src="screenshots/training_cylinder_coater.png" data-modal-title="원통형 코터 가상훈련시스템">
+                <img src="screenshots/training_cylinder_coater.png" alt="원통형 코터 가상훈련시스템 재구성 예시 화면" />
+                <span class="project-media-hint">이미지 클릭 시 전체 보기</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="card project-card">
+            <div class="project-layout">
+              <button class="project-media" type="button" data-modal-src="screenshots/training_pouch_coater.png" data-modal-title="파우치 코터 전공정 가상훈련시스템">
+                <img src="screenshots/training_pouch_coater.png" alt="파우치 코터 가상훈련시스템 재구성 예시 화면" />
+                <span class="project-media-hint">이미지 클릭 시 전체 보기</span>
+              </button>
+              <div class="project-content">
+                <div class="project-info-layout">
+                  <aside class="project-rail">
+                    <div class="project-rail-item"><span>역할</span><strong>개발팀 리더</strong></div>
+                    <div class="project-rail-item"><span>핵심</span><strong>현장 이슈 대응 · 코드 통합</strong></div>
+                    <div class="project-rail-item"><span>기술</span><strong>Unity · HDRP · TCP/IP</strong></div>
+                  </aside>
+                  <div class="project-main">
+                    <div class="project-title-row">
+                      <h2>파우치 코터 전공정 가상훈련시스템</h2>
+                      <span class="project-status-pill">다수 공장 납품</span>
+                    </div>
+                    <p class="project-brief">해외 현장 디바이스에서만 발생하는 터치 호환성 문제를 추적하고, 현장 이슈 대응과 코드 머지 흐름을 함께 관리했습니다.</p>
+                    <div class="project-scan-points">
+                      <div class="project-scan-point"><strong>맡은 일</strong><span>소켓 통신, 3D 모델 제어, HMI/SPC 시각화</span></div>
+                      <div class="project-scan-point"><strong>판단</strong><span>Unity 버전 크로스 테스트로 안정 버전 결정</span></div>
+                      <div class="project-scan-point"><strong>결과</strong><span>현장 대응 우선순위와 코드 통합 흐름 관리</span></div>
+                    </div>
+                    <div class="chip-row">
+                      <span class="chip">Unity</span><span class="chip">HDRP</span><span class="chip">TCP/IP</span><span class="chip">다국어</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project-card">
+            <div class="project-layout reverse">
+              <div class="project-content">
+                <div class="project-info-layout">
+                  <aside class="project-rail">
+                    <div class="project-rail-item"><span>역할</span><strong>단독 개발</strong></div>
+                    <div class="project-rail-item"><span>핵심</span><strong>PoC 범위 조율 · 인수인계</strong></div>
+                    <div class="project-rail-item"><span>기술</span><strong>Unity · REST API · WebGL</strong></div>
+                  </aside>
+                  <div class="project-main">
+                    <div class="project-title-row">
+                      <h2>바이오발효 설비 디지털 트윈 PoC</h2>
+                      <span class="project-status-pill">2주 내 PoC 완료</span>
+                    </div>
+                    <p class="project-brief">짧은 PoC 일정 안에서 범위를 좁히고, 센서 연동과 3D 시각화, 크로스 플랫폼 빌드까지 확인 가능한 구조로 구현했습니다.</p>
+                    <div class="project-scan-points">
+                      <div class="project-scan-point"><strong>맡은 일</strong><span>설계부터 빌드, 인수인계까지 단독 수행</span></div>
+                      <div class="project-scan-point"><strong>구현</strong><span>REST API 센서 연동과 경고 상태 표현</span></div>
+                      <div class="project-scan-point"><strong>결과</strong><span>후속 프로젝트로 확장 가능한 구조 마련</span></div>
+                    </div>
+                    <div class="chip-row">
+                      <span class="chip">Unity</span><span class="chip">URP</span><span class="chip">REST API</span><span class="chip">WebGL</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <button class="project-media" type="button" data-modal-src="screenshots/bio_poc.png" data-modal-title="바이오발효 설비 디지털 트윈 PoC">
+                <img src="screenshots/bio_poc.png" alt="바이오발효 설비 디지털 트윈 재구성 예시 화면" />
+                <span class="project-media-hint">이미지 클릭 시 전체 보기</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="card project-card">
+            <div class="project-layout">
+              <button class="project-media" type="button" data-modal-src="screenshots/ar_system.png" data-modal-title="가전 AR 시스템 개발/유지보수">
+                <img src="screenshots/ar_system.png" alt="가전 AR 시스템 재구성 예시 화면" />
+                <span class="project-media-hint">이미지 클릭 시 전체 보기</span>
+              </button>
+              <div class="project-content">
+                <div class="project-info-layout">
+                  <aside class="project-rail">
+                    <div class="project-rail-item"><span>역할</span><strong>클라이언트 개발</strong></div>
+                    <div class="project-rail-item"><span>핵심</span><strong>모바일 AR · 에셋 번들</strong></div>
+                    <div class="project-rail-item"><span>기술</span><strong>Unity · AR Foundation</strong></div>
+                  </aside>
+                  <div class="project-main">
+                    <div class="project-title-row">
+                      <h2>가전 AR 시스템 개발/유지보수</h2>
+                      <span class="project-status-pill">Android · iOS</span>
+                    </div>
+                    <p class="project-brief">모바일 AR 환경에서 가전제품을 실제 공간에 배치해보는 경험을 안정적으로 제공하도록 개발과 유지보수를 수행했습니다.</p>
+                    <div class="project-scan-points">
+                      <div class="project-scan-point"><strong>맡은 일</strong><span>Unity Library와 에셋 번들 추가 개발</span></div>
+                      <div class="project-scan-point"><strong>대상</strong><span>Android와 iOS 크로스 플랫폼 환경</span></div>
+                      <div class="project-scan-point"><strong>결과</strong><span>모바일 AR 제품 배치 경험 제공</span></div>
+                    </div>
+                    <div class="chip-row">
+                      <span class="chip">Unity</span><span class="chip">AR Foundation</span><span class="chip">Android</span><span class="chip">iOS</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project-card">
+            <div class="project-layout reverse">
+              <div class="project-content">
+                <div class="project-info-layout">
+                  <aside class="project-rail">
+                    <div class="project-rail-item"><span>역할</span><strong>기획 · 개발 · 홍보</strong></div>
+                    <div class="project-rail-item"><span>핵심</span><strong>1인 개발 · 출시 경험</strong></div>
+                    <div class="project-rail-item"><span>기술</span><strong>Unity · C# · 모바일</strong></div>
+                  </aside>
+                  <div class="project-main">
+                    <div class="project-title-row">
+                      <h2>모바일 게임 6종 개발</h2>
+                      <span class="project-status-pill">1인 사업</span>
+                    </div>
+                    <p class="project-brief">1인 사업 환경에서 캐주얼 게임과 인터랙티브 콘텐츠를 기획하고, 구현부터 출시와 홍보까지 직접 수행했습니다.</p>
+                    <div class="project-scan-points">
+                      <div class="project-scan-point"><strong>맡은 일</strong><span>기획, 개발, 출시, 홍보 전 과정</span></div>
+                      <div class="project-scan-point"><strong>경험</strong><span>제품화와 운영 판단을 직접 수행</span></div>
+                      <div class="project-scan-point"><strong>결과</strong><span>1인 개발 전체 흐름 경험</span></div>
+                    </div>
+                    <div class="chip-row">
+                      <span class="chip">Unity</span><span class="chip">C#</span><span class="chip">모바일</span><span class="chip">1인 개발</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <button class="project-media" type="button" data-modal-src="screenshots/mobile_game.png" data-modal-title="모바일 게임 6종 개발">
+                <img src="screenshots/mobile_game.png" alt="모바일 게임 프로젝트 예시 이미지" />
+                <span class="project-media-hint">이미지 클릭 시 전체 보기</span>
+              </button>
+            </div>
+          </article>
         </div>
+
+        <p class="note-box">이미지는 보안 및 비공개 계약을 고려해 재구성한 예시 화면입니다. 실제 운영 데이터 및 고객사 식별 정보는 포함하지 않았습니다.</p>
       </div>
-    </div>
-
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="md:hidden bg-surface-container-low border-t border-outline-variant/20">
-      <div class="px-6 py-4 flex flex-col gap-4">
-        <a href="index.html"      class="text-sm font-medium text-on-surface-variant hover:text-on-surface py-1">홈</a>
-        <a href="experience.html" class="text-sm font-medium text-on-surface-variant hover:text-on-surface py-1">경력</a>
-        <a href="projects.html"   class="text-sm font-medium text-primary py-1">프로젝트</a>
-        <a href="leadership.html" class="text-sm font-medium text-on-surface-variant hover:text-on-surface py-1">리더십</a>
-        <a href="mailto:yasita@naver.com"
-           class="inline-flex items-center gap-1.5 px-4 py-2 bg-primary text-on-primary text-sm font-semibold rounded-full w-fit mt-1">
-          <span class="material-symbols-outlined text-base">mail</span>
-          연락하기
-        </a>
-      </div>
-    </div>
-  </nav>
-
-  <!-- ==================== HERO SECTION ==================== -->
-  <section class="relative pt-32 pb-20 px-6 lg:px-8 overflow-hidden">
-    <!-- Background glows -->
-    <div class="hero-glow w-96 h-96 bg-primary/5 top-0 left-1/4 -translate-x-1/2"></div>
-    <div class="hero-glow w-64 h-64 bg-tertiary/4 top-20 right-1/4"></div>
-
-    <div class="max-w-7xl mx-auto relative z-10">
-      <!-- Kicker -->
-      <div class="flex items-center gap-3 mb-6">
-        <div class="h-px w-8 bg-primary"></div>
-        <span class="text-xs font-label font-semibold tracking-[0.18em] text-primary uppercase">프로젝트 소개</span>
-      </div>
-
-      <!-- Headline -->
-      <h1 class="font-headline font-extrabold text-4xl md:text-5xl lg:text-6xl leading-tight mb-6 max-w-3xl">
-        산업 디지털 생태계를<br/>
-        <span class="text-cyan-gradient">설계합니다</span>
-      </h1>
-
-      <!-- Subtitle -->
-      <p class="text-on-surface-variant text-lg md:text-xl leading-relaxed max-w-2xl mb-10">
-        산업 자동화 · 디지털 트윈 · 가상훈련시스템 분야의<br class="hidden md:block"/>
-        주요 프로젝트를 소개합니다.
-      </p>
-
-      <!-- Stats row -->
-      <div class="flex flex-wrap gap-8">
-        <div>
-          <div class="font-headline font-bold text-3xl text-primary">9+</div>
-          <div class="text-xs text-on-surface-variant mt-1 font-label">대표 프로젝트</div>
-        </div>
-        <div class="w-px bg-outline-variant/40 self-stretch hidden sm:block"></div>
-        <div>
-          <div class="font-headline font-bold text-3xl text-primary">15+</div>
-          <div class="text-xs text-on-surface-variant mt-1 font-label">총 경력</div>
-        </div>
-        <div class="w-px bg-outline-variant/40 self-stretch hidden sm:block"></div>
-        <div>
-          <div class="font-headline font-bold text-3xl text-primary">5</div>
-          <div class="text-xs text-on-surface-variant mt-1 font-label">기술 분야</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== FILTER BAR ==================== -->
-  <section class="px-6 lg:px-8 pb-10">
-    <div class="max-w-7xl mx-auto">
-      <div class="flex flex-wrap gap-2" id="filter-bar">
-        <button class="filter-btn active text-xs font-label font-semibold px-4 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface" data-filter="all">
-          전체
-        </button>
-        <button class="filter-btn text-xs font-label font-semibold px-4 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface" data-filter="DIGITAL TWIN">
-          디지털 트윈
-        </button>
-        <button class="filter-btn text-xs font-label font-semibold px-4 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface" data-filter="가상훈련시스템">
-          가상훈련시스템
-        </button>
-        <button class="filter-btn text-xs font-label font-semibold px-4 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface" data-filter="AUTHORING TOOL">
-          저작 도구
-        </button>
-        <button class="filter-btn text-xs font-label font-semibold px-4 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface" data-filter="R&D">
-          R&D
-        </button>
-        <button class="filter-btn text-xs font-label font-semibold px-4 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface" data-filter="AR">
-          AR
-        </button>
-        <button class="filter-btn text-xs font-label font-semibold px-4 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface" data-filter="MOBILE GAME">
-          모바일 게임
-        </button>
-        <button class="filter-btn text-xs font-label font-semibold px-4 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface" data-filter="SECURITY">
-          보안
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== PROJECT CARDS GRID ==================== -->
-  <main class="px-6 lg:px-8 pb-24">
-    <div class="max-w-7xl mx-auto">
-      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
-
-        <!-- ===== Card 1: 조선 생산라인 디지털 트윈 ===== -->
-        <article class="project-card rounded-xl p-7 flex flex-col gap-5" data-category="DIGITAL TWIN">
-          <!-- Top row: category + role badge -->
-          <div class="flex items-start justify-between gap-3">
-            <span class="inline-flex items-center gap-1.5 text-xs font-label font-semibold tracking-wide text-primary bg-primary/10 px-3 py-1 rounded-full uppercase">
-              <span class="material-symbols-outlined text-sm">hub</span>
-              디지털 트윈
-            </span>
-            <span class="text-xs font-label font-medium text-tertiary bg-tertiary/10 px-3 py-1 rounded-full whitespace-nowrap">
-              클라이언트 개발 리더
-            </span>
-          </div>
-
-          <!-- Title + period -->
-          <div>
-            <div class="flex items-center gap-2 mb-1">
-              <span class="text-xs font-label text-on-surface-variant/70">2025.12 ~ 현재</span>
-              <span class="text-xs text-primary font-semibold animate-pulse">● 진행중</span>
-            </div>
-            <h2 class="font-headline font-bold text-xl text-on-surface leading-tight">
-              조선 생산라인 디지털 트윈 &amp; 시뮬레이션
-            </h2>
-          </div>
-
-          <!-- Description -->
-          <p class="text-sm text-on-surface-variant leading-relaxed flex-1">
-            HDRP 고품질 3D 디지털 트윈, 노드 기반 공정 흐름 에디터, MES/IoT 연동으로
-            조선소 생산 공정 전체를 실시간 시각화·분석하는 산업 디지털 트윈 플랫폼 개발.
-          </p>
-
-          <!-- Tech stack -->
-          <div class="flex flex-wrap gap-2">
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">Unity 6</span>
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">HDRP</span>
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">Thingworx REST API</span>
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">WebSocket</span>
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">셰이더 그래프</span>
-          </div>
-        </article>
-
-        <!-- ===== Card 2: 바이오발효 설비 디지털 트윈 개념검증 ===== -->
-        <article class="project-card rounded-xl p-7 flex flex-col gap-5" data-category="DIGITAL TWIN">
-          <div class="project-media project-media--standard">
-            <div class="project-media-frame">
-              <img src="screenshots/bio_poc.png" alt="프로젝트 스크린샷" class="project-image project-image--cover" loading="lazy" />
-            </div>
-          </div>
-          <div class="flex items-start justify-between gap-3">
-            <span class="inline-flex items-center gap-1.5 text-xs font-label font-semibold tracking-wide text-primary bg-primary/10 px-3 py-1 rounded-full uppercase">
-              <span class="material-symbols-outlined text-sm">hub</span>
-              디지털 트윈
-            </span>
-            <span class="text-xs font-label font-medium text-tertiary bg-tertiary/10 px-3 py-1 rounded-full whitespace-nowrap">
-              단독 개발
-            </span>
-          </div>
-
-          <div>
-            <div class="flex items-center gap-2 mb-1">
-              <span class="text-xs font-label text-on-surface-variant/70">2025.11 (2주)</span>
-            </div>
-            <h2 class="font-headline font-bold text-xl text-on-surface leading-tight">
-              바이오발효 설비 디지털 트윈 개념검증
-            </h2>
-          </div>
-
-          <p class="text-sm text-on-surface-variant leading-relaxed flex-1">
-            바이오발효 설비 3D 디지털 트윈. REST API 기반 실시간 센서 데이터 연동,
-            WebGL 크로스 플랫폼 배포. <span class="text-primary font-medium">2주 내 개념검증 완료</span> — 고객사 요구 사항 전량 충족.
-          </p>
-
-          <div class="flex flex-wrap gap-2">
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">Unity 6</span>
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">URP</span>
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">REST API</span>
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">DOTween</span>
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">HighlightPlus</span>
-          </div>
-        </article>
-
-        <!-- ===== Card 3: 제조 설비 디지털 매뉴얼 저작 도구 ===== -->
-        <article class="project-card rounded-xl p-7 flex flex-col gap-5" data-category="AUTHORING TOOL">
-          <div class="project-media project-media--standard">
-            <div class="project-media-frame">
-              <img src="screenshots/eguide.png" alt="프로젝트 스크린샷" class="project-image project-image--cover" loading="lazy" />
-            </div>
-          </div>
-          <div class="flex items-start justify-between gap-3">
-            <span class="inline-flex items-center gap-1.5 text-xs font-label font-semibold tracking-wide text-primary bg-primary/10 px-3 py-1 rounded-full uppercase">
-              <span class="material-symbols-outlined text-sm">edit_document</span>
-              저작 도구
-            </span>
-            <span class="text-xs font-label font-medium text-tertiary bg-tertiary/10 px-3 py-1 rounded-full whitespace-nowrap">
-              클라이언트 개발팀 리더
-            </span>
-          </div>
-
-          <div>
-            <div class="flex items-center gap-2 mb-1">
-              <span class="text-xs font-label text-on-surface-variant/70">2025.01 ~ 2026.02</span>
-            </div>
-            <h2 class="font-headline font-bold text-xl text-on-surface leading-tight">
-              제조 설비 디지털 매뉴얼 저작 도구
-            </h2>
-          </div>
-
-          <p class="text-sm text-on-surface-variant leading-relaxed flex-1">
-            생산설비 디지털 매뉴얼 저작 도구. 노드 기반 플로우차트 에디터, 3D 인터랙티브 편집,
-            WebGL 빌드 지원. <span class="text-primary font-medium">v1.0.4 납품 완료.</span>
-          </p>
-
-          <div class="flex flex-wrap gap-2">
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">Unity 2022.x</span>
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">UGUI</span>
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">UINodeConnect4</span>
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">WebGL</span>
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">Timeline</span>
-          </div>
-        </article>
-
-        <!-- ===== Card 4: 배터리 원통형 코터 가상훈련시스템 ===== -->
-        <article class="project-card rounded-xl p-7 flex flex-col gap-5" data-category="가상훈련시스템">
-          <div class="project-media project-media--ultrawide">
-            <div class="project-media-frame">
-              <img src="screenshots/training_cylinder_coater.png" alt="프로젝트 스크린샷" class="project-image project-image--contain" loading="lazy" />
-            </div>
-          </div>
-          <div class="flex items-start justify-between gap-3">
-            <span class="inline-flex items-center gap-1.5 text-xs font-label font-semibold tracking-wide text-primary bg-primary/10 px-3 py-1 rounded-full uppercase">
-              <span class="material-symbols-outlined text-sm">school</span>
-              가상훈련시스템
-            </span>
-            <span class="text-xs font-label font-medium text-tertiary bg-tertiary/10 px-3 py-1 rounded-full whitespace-nowrap">
-              클라이언트 개발팀 리더
-            </span>
-          </div>
-
-          <div>
-            <div class="flex items-center gap-2 mb-1">
-              <span class="text-xs font-label text-on-surface-variant/70">2024.05 ~ 2024.12</span>
-            </div>
-            <h2 class="font-headline font-bold text-xl text-on-surface leading-tight">
-              배터리 원통형 코터 가상훈련시스템
-            </h2>
-          </div>
-
-          <p class="text-sm text-on-surface-variant leading-relaxed flex-1">
-            원통형 코터 전공정 가상훈련시스템. <span class="text-primary font-medium">60개+ 훈련 미션</span>,
-            6개 비전 시스템, 히라노→NFF 5단계 코드베이스 통합으로 개발 효율 극대화.
-          </p>
-
-          <div class="flex flex-wrap gap-2">
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">Unity 2022</span>
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">HDRP</span>
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">TCP/IP</span>
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">Dreamteck Splines</span>
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">Cinemachine</span>
-          </div>
-        </article>
-
-        <!-- ===== Card 5: PLC ↔ 3D 시뮬레이터 연동 R&D ===== -->
-        <article class="project-card rounded-xl p-7 flex flex-col gap-5" data-category="R&D">
-          <div class="flex items-start justify-between gap-3">
-            <span class="inline-flex items-center gap-1.5 text-xs font-label font-semibold tracking-wide text-primary bg-primary/10 px-3 py-1 rounded-full uppercase">
-              <span class="material-symbols-outlined text-sm">biotech</span>
-              R&amp;D
-            </span>
-            <span class="text-xs font-label font-medium text-tertiary bg-tertiary/10 px-3 py-1 rounded-full whitespace-nowrap">
-              전체 단독 개발
-            </span>
-          </div>
-
-          <div>
-            <div class="flex items-center gap-2 mb-1">
-              <span class="text-xs font-label text-on-surface-variant/70">2024.01 ~ 2024.06</span>
-            </div>
-            <h2 class="font-headline font-bold text-xl text-on-surface leading-tight">
-              PLC ↔ 3D 시뮬레이터 연동 R&amp;D
-            </h2>
-          </div>
-
-          <p class="text-sm text-on-surface-variant leading-relaxed flex-1">
-            PLC ↔ 3D 시뮬레이터 실시간 양방향 연동 검증 프로젝트. 미쓰비시 PLC 통신,
-            XML 신호 매핑 테이블, Articulation Body 물리 시뮬레이션 구현.
-          </p>
-
-          <div class="flex flex-wrap gap-2">
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">Unity 2022</span>
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">Mitsubishi ActUtlType64</span>
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">Articulation Body</span>
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">XML</span>
-          </div>
-        </article>
-
-        <!-- ===== Card 6: 배터리 전극 코팅 라인 가상훈련시스템 ===== -->
-        <article class="project-card rounded-xl p-7 flex flex-col gap-5" data-category="가상훈련시스템">
-          <div class="project-media project-media--ultrawide">
-            <div class="project-media-frame">
-              <img src="screenshots/training_pouch_coater.png" alt="프로젝트 스크린샷" class="project-image project-image--contain" loading="lazy" />
-            </div>
-          </div>
-          <div class="flex items-start justify-between gap-3">
-            <span class="inline-flex items-center gap-1.5 text-xs font-label font-semibold tracking-wide text-primary bg-primary/10 px-3 py-1 rounded-full uppercase">
-              <span class="material-symbols-outlined text-sm">school</span>
-              가상훈련시스템
-            </span>
-            <span class="text-xs font-label font-medium text-tertiary bg-tertiary/10 px-3 py-1 rounded-full whitespace-nowrap">
-              클라이언트 개발팀 리더
-            </span>
-          </div>
-
-          <div>
-            <div class="flex items-center gap-2 mb-1">
-              <span class="text-xs font-label text-on-surface-variant/70">2024.01 ~ 2024.08</span>
-            </div>
-            <h2 class="font-headline font-bold text-xl text-on-surface leading-tight">
-              배터리 전극 코팅 라인 가상훈련시스템
-            </h2>
-          </div>
-
-          <p class="text-sm text-on-surface-variant leading-relaxed flex-1">
-            배터리 전극 코팅 라인 교육용 가상훈련시스템. HMI/SPC 시각화, <span class="text-primary font-medium">6개 언어 지원</span>.
-            다수 공장 납품으로 반복 확장 가능한 아키텍처 검증.
-          </p>
-
-          <div class="flex flex-wrap gap-2">
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">Unity 2020</span>
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">HDRP</span>
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">TCP/IP</span>
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">DOTween</span>
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">Dreamteck Splines</span>
-          </div>
-        </article>
-
-        <!-- ===== Card 7: 가전 AR 가상 배치 시스템 ===== -->
-        <article class="project-card rounded-xl p-7 flex flex-col gap-5" data-category="AR">
-          <div class="project-media project-media--portrait">
-            <div class="project-media-frame">
-              <img src="screenshots/ar_system.png" alt="프로젝트 스크린샷" class="project-image project-image--contain" loading="lazy" />
-            </div>
-          </div>
-          <div class="flex items-start justify-between gap-3">
-            <span class="inline-flex items-center gap-1.5 text-xs font-label font-semibold tracking-wide text-primary bg-primary/10 px-3 py-1 rounded-full uppercase">
-              <span class="material-symbols-outlined text-sm">view_in_ar</span>
-              AR
-            </span>
-            <span class="text-xs font-label font-medium text-tertiary bg-tertiary/10 px-3 py-1 rounded-full whitespace-nowrap">
-              클라이언트 개발
-            </span>
-          </div>
-
-          <div>
-            <div class="flex items-center gap-2 mb-1">
-              <span class="text-xs font-label text-on-surface-variant/70">2021.01 ~ 2022.08</span>
-            </div>
-            <h2 class="font-headline font-bold text-xl text-on-surface leading-tight">
-              가전 AR 가상 배치 시스템
-            </h2>
-          </div>
-
-          <p class="text-sm text-on-surface-variant leading-relaxed flex-1">
-            가전제품 AR 가상 배치 시스템. 사용자가 실제 공간에 가전제품을 배치해 볼 수 있는
-            Android/iOS용 Unity 라이브러리 기반 크로스 플랫폼 AR 솔루션.
-          </p>
-
-          <div class="flex flex-wrap gap-2">
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">Unity</span>
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">AR Foundation</span>
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">Android</span>
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">iOS</span>
-          </div>
-        </article>
-
-        <!-- ===== Card 8: 모바일 게임 6종 ===== -->
-        <article class="project-card rounded-xl p-7 flex flex-col gap-5" data-category="MOBILE GAME">
-          <div class="project-media project-media--portrait">
-            <div class="project-media-frame">
-              <img src="screenshots/mobile_game.png" alt="프로젝트 스크린샷" class="project-image project-image--contain" loading="lazy" />
-            </div>
-          </div>
-          <div class="flex items-start justify-between gap-3">
-            <span class="inline-flex items-center gap-1.5 text-xs font-label font-semibold tracking-wide text-primary bg-primary/10 px-3 py-1 rounded-full uppercase">
-              <span class="material-symbols-outlined text-sm">sports_esports</span>
-              모바일 게임
-            </span>
-            <span class="text-xs font-label font-medium text-tertiary bg-tertiary/10 px-3 py-1 rounded-full whitespace-nowrap">
-              1인 기획/개발/런칭
-            </span>
-          </div>
-
-          <div>
-            <div class="flex items-center gap-2 mb-1">
-              <span class="text-xs font-label text-on-surface-variant/70">2015.05 ~ 2019.08</span>
-            </div>
-            <h2 class="font-headline font-bold text-xl text-on-surface leading-tight">
-              모바일 게임 6종
-            </h2>
-          </div>
-
-          <p class="text-sm text-on-surface-variant leading-relaxed flex-1">
-            캐주얼/퍼즐 모바일 게임 6종을 기획부터 런칭까지 <span class="text-primary font-medium">전 과정 1인 수행</span>.
-            Google Play / App Store 출시 경험 및 마케팅·수익화 운영 포함.
-          </p>
-
-          <div class="flex flex-wrap gap-2">
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">Unity</span>
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">C#</span>
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">Android</span>
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">iOS</span>
-          </div>
-        </article>
-
-        <!-- ===== Card 9: 윈도우 DRM ===== -->
-        <article class="project-card rounded-xl p-7 flex flex-col gap-5" data-category="SECURITY">
-          <div class="flex items-start justify-between gap-3">
-            <span class="inline-flex items-center gap-1.5 text-xs font-label font-semibold tracking-wide text-primary bg-primary/10 px-3 py-1 rounded-full uppercase">
-              <span class="material-symbols-outlined text-sm">lock</span>
-              보안
-            </span>
-            <span class="text-xs font-label font-medium text-tertiary bg-tertiary/10 px-3 py-1 rounded-full whitespace-nowrap">
-              클라이언트 개발
-            </span>
-          </div>
-
-          <div>
-            <div class="flex items-center gap-2 mb-1">
-              <span class="text-xs font-label text-on-surface-variant/70">2012.03 ~ 2015.04</span>
-            </div>
-            <h2 class="font-headline font-bold text-xl text-on-surface leading-tight">
-              윈도우 DRM 솔루션
-            </h2>
-          </div>
-
-          <p class="text-sm text-on-surface-variant leading-relaxed flex-1">
-            문서 암/복호화, 권한 제어, Shell Extension, <span class="text-primary font-medium">CC인증</span> 에이전트 등
-            엔터프라이즈 보안 솔루션 개발. Win32 저수준 API 직접 구현.
-          </p>
-
-          <div class="flex flex-wrap gap-2">
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">C++</span>
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">Win32 API</span>
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">MFC</span>
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">WTL/ATL</span>
-            <span class="text-xs font-label px-2.5 py-1 rounded bg-secondary-container text-on-surface-variant">Windbg</span>
-          </div>
-        </article>
-
-      </div>
-
-      <!-- No results message (hidden by default) -->
-      <div id="no-results" class="hidden text-center py-24 text-on-surface-variant">
-        <span class="material-symbols-outlined text-5xl mb-4 block opacity-30">search_off</span>
-        <p class="text-sm">해당 카테고리의 프로젝트가 없습니다.</p>
-      </div>
-    </div>
+    </section>
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="bg-surface-container-lowest border-t border-outline-variant/20 px-6 lg:px-8 py-12">
-    <div class="max-w-7xl mx-auto">
-      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-
-        <!-- Left: logo + tagline -->
-        <div>
-          <div class="font-headline font-bold text-2xl mb-2">
-            <span class="text-cyan-gradient">JK</span><span class="text-on-surface">.Park</span>
-          </div>
-          <p class="text-sm text-on-surface-variant max-w-xs leading-relaxed">
-            산업 디지털 트윈 · 가상훈련시스템 · 자동화 솔루션 전문 클라이언트 개발 리더
-          </p>
-        </div>
-
-        <!-- Center: nav links -->
-        <nav class="flex flex-col sm:flex-row gap-4 sm:gap-8 text-sm text-on-surface-variant">
-          <a href="index.html"      class="hover:text-on-surface transition-colors">홈</a>
-          <a href="experience.html" class="hover:text-on-surface transition-colors">경력</a>
-          <a href="projects.html"   class="text-primary">프로젝트</a>
-          <a href="leadership.html" class="hover:text-on-surface transition-colors">리더십</a>
-        </nav>
-
-        <!-- Right: contact -->
-        <div class="flex flex-col gap-3">
-          <a href="mailto:yasita@naver.com"
-             class="inline-flex items-center gap-2 text-sm text-on-surface-variant hover:text-primary transition-colors">
-            <span class="material-symbols-outlined text-base">mail</span>
-            yasita@naver.com
-          </a>
-        </div>
+  <div class="image-modal" id="imageModal" aria-hidden="true" role="dialog" aria-label="이미지 전체 보기">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div class="modal-title" id="modalTitle">이미지 전체 보기</div>
+        <button class="modal-close" type="button" aria-label="닫기">×</button>
       </div>
-
-      <!-- Bottom bar -->
-      <div class="mt-10 pt-6 border-t border-outline-variant/20 flex flex-col sm:flex-row items-center justify-between gap-2">
-        <p class="text-xs text-on-surface-variant/50">
-          &copy; 2026 박제관
-        </p>
-        <p class="text-xs text-on-surface-variant/40">
-          Tailwind CSS · Unity 6 URP로 제작
-        </p>
+      <div class="modal-image-wrap">
+        <img id="modalImage" alt="" />
       </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 박제관 포트폴리오</span>
+      <span>연락: yasita@naver.com</span>
     </div>
   </footer>
 
-  <!-- ==================== SCRIPTS ==================== -->
   <script>
-    // Mobile nav toggle
-    const navToggle = document.getElementById('nav-toggle');
-    const mobileMenu = document.getElementById('mobile-menu');
-    if (navToggle && mobileMenu) {
-      navToggle.addEventListener('click', () => {
-        mobileMenu.classList.toggle('open');
-      });
+    const modal = document.getElementById("imageModal");
+    const modalImage = document.getElementById("modalImage");
+    const modalTitle = document.getElementById("modalTitle");
+    const closeButton = modal.querySelector(".modal-close");
+
+    function openModal(src, title) {
+      modalImage.src = src;
+      modalImage.alt = title;
+      modalTitle.textContent = title;
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      closeButton.focus();
     }
 
-    // Project filter
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('#projects-grid article');
-    const noResults = document.getElementById('no-results');
-
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        // Update active state
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        const filter = btn.dataset.filter;
-        let visibleCount = 0;
-
-        projectCards.forEach(card => {
-          const category = card.dataset.category || '';
-          const matches = filter === 'all' || category.toUpperCase().includes(filter.toUpperCase());
-
-          if (matches) {
-            card.style.display = '';
-            visibleCount++;
-          } else {
-            card.style.display = 'none';
-          }
-        });
-
-        // Show/hide no-results
-        if (noResults) {
-          noResults.classList.toggle('hidden', visibleCount > 0);
-        }
-
-        requestAnimationFrame(layoutProjectCards);
-      });
-    });
-
-    function layoutProjectCards() {
-      if (!projectCards.length) return;
-
-      if (window.innerWidth < 768) {
-        projectCards.forEach(card => {
-          card.style.gridRowEnd = 'auto';
-          card.style.opacity = '1';
-          card.style.transform = 'none';
-        });
-        return;
-      }
-
-      const gridStyles = window.getComputedStyle(document.getElementById('projects-grid'));
-      const rowGap = parseFloat(gridStyles.rowGap) || 20;
-      const rowHeight = parseFloat(gridStyles.gridAutoRows) || 8;
-
-      projectCards.forEach(card => {
-        const isHidden = window.getComputedStyle(card).display === 'none';
-        if (isHidden) {
-          card.style.gridRowEnd = 'auto';
-          return;
-        }
-
-        card.style.opacity = '1';
-        card.style.transform = 'none';
-
-        const cardHeight = card.getBoundingClientRect().height;
-        const rowSpan = Math.ceil((cardHeight + rowGap) / (rowHeight + rowGap));
-        card.style.gridRowEnd = `span ${rowSpan}`;
-      });
+    function closeModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      modalImage.removeAttribute("src");
+      document.body.style.overflow = "";
     }
 
-    projectCards.forEach(card => {
-      card.style.opacity = '1';
-      card.style.transform = 'none';
-      card.style.transition = 'background-color 0.25s, box-shadow 0.25s, transform 0.25s';
+    document.querySelectorAll("[data-modal-src]").forEach((button) => {
+      button.addEventListener("click", () => {
+        openModal(button.dataset.modalSrc, button.dataset.modalTitle);
+      });
     });
 
-    window.addEventListener('load', layoutProjectCards);
-    window.addEventListener('resize', layoutProjectCards);
-
-    document.querySelectorAll('#projects-grid img').forEach(image => {
-      if (image.complete) return;
-      image.addEventListener('load', layoutProjectCards);
+    closeButton.addEventListener("click", closeModal);
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) closeModal();
     });
-
-    requestAnimationFrame(layoutProjectCards);
+    window.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && modal.classList.contains("open")) closeModal();
+    });
   </script>
-
 </body>
 </html>
